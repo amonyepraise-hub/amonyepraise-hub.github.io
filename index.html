@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://amonyepraise-hub.github.io/">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="color-scheme" content="dark">
-<script>(function(){var r=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches),m=null;try{m=localStorage.getItem("motion");}catch(e){}if(m==="on"||(m!=="off"&&!r))document.documentElement.className+=" motion";})();</script>
+<script>(function(){var m=null;try{m=localStorage.getItem("motion");}catch(e){}if(m!=="off")document.documentElement.className+=" motion";})();</script>
 
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Praise Amonye">
@@ -98,7 +98,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 
 /* ---------- top bar ---------- */
 .top { position: sticky; top: 0; z-index: 40; background: rgba(10,10,10,0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.top .frame { display: grid; grid-template-columns: 1fr auto auto; align-items: center; height: 52px; gap: 16px; }
+.top .frame { display: grid; grid-template-columns: 1fr auto; align-items: center; height: 52px; gap: 16px; }
 @media (min-width: 900px) { .top .frame { grid-template-columns: 1fr auto 1fr; } }
 .wordmark { font-family: var(--mono); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; }
 .wordmark i { font-style: normal; color: var(--accent); }
@@ -115,7 +115,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .motion .mtoggle b { color: var(--accent); }
 .clock b { color: var(--ink-2); font-weight: 400; }
 @media (min-width: 900px) { .clock { display: block; } }
-@media (max-width: 899px) { .nav a:not(.keep) { display: none; } }
+@media (max-width: 899px) { .nav { display: none; } }
 
 /* ---------- hero ---------- */
 .hero { border-bottom: 1px solid var(--line); background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px; }
@@ -338,6 +338,79 @@ html:not(.motion) .fig img { transition: none; }
 .row:hover::after, .log-row:hover::after { transform: scaleX(1); }
 html:not(.motion) .row::after, html:not(.motion) .log-row::after { transition: none; }
 html:not(.motion) .pipe-status.hold b, html:not(.motion) .pipeline li.gate.wait::before { animation: none; }
+
+/* ---------- site UI ---------- */
+.kbd-btn, .menu-btn { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: transparent; border: 1px solid var(--line-2); padding: 4px 8px; cursor: pointer; white-space: nowrap; transition: color .15s, border-color .15s; }
+.kbd-btn:hover, .menu-btn:hover { color: var(--ink); border-color: var(--muted); }
+.kbd-btn { display: none; }
+@media (min-width: 900px) { .kbd-btn { display: inline-block; } .menu-btn { display: none; } }
+.menu-btn[aria-expanded="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+.nav a.on { color: var(--ink); }
+.nav a.on span { color: var(--accent); }
+
+.mnav { position: fixed; left: 0; right: 0; top: 52px; bottom: 0; z-index: 39; background: rgba(10,10,10,0.97); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 12px var(--pad) 28px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
+.mnav[hidden] { display: none; }
+.mnav nav { display: grid; }
+.mnav nav a { display: flex; align-items: baseline; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 30px; font-weight: 300; letter-spacing: -0.01em; }
+.mnav nav a span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.mnav nav a.on span { color: var(--accent); }
+.motion .mnav:not([hidden]) nav a { animation: mIn .45s cubic-bezier(.2,.7,.2,1) both; }
+.motion .mnav nav a:nth-child(2) { animation-delay: .04s; } .motion .mnav nav a:nth-child(3) { animation-delay: .08s; }
+.motion .mnav nav a:nth-child(4) { animation-delay: .12s; } .motion .mnav nav a:nth-child(5) { animation-delay: .16s; }
+.motion .mnav nav a:nth-child(6) { animation-delay: .2s; }
+@keyframes mIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.mnav-foot { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--line-2); width: fit-content; margin-top: 28px; }
+.mnav-foot a { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; padding: 11px 16px; border-right: 1px solid var(--line-2); }
+.mnav-foot a:last-child { border-right: 0; }
+body.locked { overflow: hidden; }
+
+.stages { border-bottom: 1px solid var(--line); padding: 22px 0 26px; overflow: hidden; }
+.stages-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; color: var(--muted); margin-bottom: 18px; }
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.track { display: flex; width: max-content; }
+.track-set { display: flex; list-style: none; margin: 0; padding: 0; }
+.track-set li { display: flex; align-items: center; white-space: nowrap; font-size: clamp(18px, 2vw, 24px); font-weight: 300; color: var(--ink-2); letter-spacing: -0.005em; transition: color .2s; }
+.track-set li::after { content: ""; width: 6px; height: 6px; background: var(--accent); margin: 0 28px; flex: none; }
+.track-set li:hover { color: var(--ink); }
+.motion .track { animation: marquee 60s linear infinite; }
+.motion .marquee:hover .track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+html:not(.motion) .track { width: auto; }
+html:not(.motion) .track-set { flex-wrap: wrap; padding: 0 var(--pad); row-gap: 8px; }
+html:not(.motion) .track-set[aria-hidden="true"] { display: none; }
+html:not(.motion) .marquee { -webkit-mask-image: none; mask-image: none; }
+
+.canvas-wrap { cursor: crosshair; outline: none; }
+.canvas-wrap:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.canvas-wrap::after { content: ""; position: absolute; inset: 0; background: var(--accent); opacity: 0; pointer-events: none; }
+.motion .canvas-wrap.shock::after { animation: shock .5s ease-out; }
+@keyframes shock { 0% { opacity: .14; } 100% { opacity: 0; } }
+.signal-foot .hint { color: var(--accent); }
+
+.mail-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 24px; }
+.copy { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--line-2); padding: 10px 16px; cursor: pointer; margin-bottom: 10px; transition: background .15s, color .15s, border-color .15s; }
+.copy:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.copy.done { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+.foot-k b { color: var(--ink-2); font-weight: 400; }
+@media (hover: none) { .foot-k { display: none; } }
+
+.cmdk { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px; }
+.cmdk[hidden] { display: none; }
+.cmdk-box { width: 100%; max-width: 580px; background: #0e0e0e; border: 1px solid var(--line-2); box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
+.motion .cmdk:not([hidden]) .cmdk-box { animation: cIn .18s ease-out; }
+@keyframes cIn { from { opacity: 0; transform: translateY(-6px) scale(.99); } to { opacity: 1; transform: none; } }
+.cmdk input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line-2); color: var(--ink); font: 400 16px var(--sans); padding: 16px 18px; outline: none; }
+.cmdk input::placeholder { color: var(--muted); }
+.cmdk ul { list-style: none; margin: 0; padding: 6px; max-height: 52vh; overflow-y: auto; }
+.cmdk li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 12px; cursor: pointer; color: var(--ink-2); font-size: 15px; }
+.cmdk li .k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.cmdk li[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+.cmdk li[aria-selected="true"] .k { color: var(--bg); opacity: 0.6; }
+.cmdk .empty { cursor: default; color: var(--muted); }
+.cmdk-foot { display: flex; justify-content: space-between; gap: 12px; padding: 10px 18px; border-top: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 70; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; padding: 10px 16px; transition: opacity .2s, transform .2s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body class="no-js">
@@ -352,15 +425,33 @@ html:not(.motion) .pipe-status.hold b, html:not(.motion) .pipeline li.gate.wait:
       <a href="#community"><span>03</span><em>Community</em></a>
       <a href="#log"><span>04</span><em>Log</em></a>
       <a href="#spec"><span>05</span><em>Spec</em></a>
-      <a href="#contact" class="keep"><span>06</span><em>Contact</em></a>
+      <a href="#contact"><span>06</span><em>Contact</em></a>
     </nav>
     <div class="hright">
       <div class="clock mono" aria-label="Local time in Cotonou">Cotonou <b id="clock">--:--</b> WAT</div>
+      <button class="kbd-btn" id="cmdkBtn" type="button" aria-label="Open command menu" aria-haspopup="dialog"><span id="kbdHint">Ctrl K</span></button>
       <button class="mtoggle" id="mtoggle" type="button" aria-pressed="false" title="Turn animations on or off">Motion <b>Off</b></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
     </div>
   </div>
   <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 </header>
+
+<div class="mnav" id="mnav" hidden>
+  <nav aria-label="Sections">
+    <a href="#about"><span>01</span>About</a>
+    <a href="#work"><span>02</span>Work</a>
+    <a href="#community"><span>03</span>Community</a>
+    <a href="#log"><span>04</span>Log</a>
+    <a href="#spec"><span>05</span>Spec sheet</a>
+    <a href="#contact"><span>06</span>Contact</a>
+  </nav>
+  <div class="mnav-foot">
+    <a href="https://www.linkedin.com/in/praise-amonye/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="mailto:amonyepraise@gmail.com">Email</a>
+    <a href="https://github.com/amonyepraise-hub" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</div>
 
 <main id="main">
 
@@ -397,13 +488,19 @@ html:not(.motion) .pipe-status.hold b, html:not(.motion) .pipeline li.gate.wait:
       <span><b>2-state Markov regime-switching process</b> · simulated in your browser</span>
       <span id="readout">T=00000 · REGIME 0 · σ=0.80%</span>
     </div>
-    <div class="canvas-wrap"><canvas id="regime" aria-hidden="true"></canvas></div>
+    <div class="canvas-wrap" role="button" tabindex="0" aria-label="Force a regime switch in the simulation"><canvas id="regime" aria-hidden="true"></canvas></div>
     <div class="signal-foot mono">
       <span class="k0">Regime 0 · calm · <span class="nt">σ</span> 0.8%</span>
       <span class="k1">Regime 1 · turbulent · <span class="nt">σ</span> 2.6%</span>
       <span>The model behind my study of volatility regimes in BTC, S&amp;P 500 and Treasuries</span>
+      <span class="hint">Click the chart to force a regime switch</span>
     </div>
   </div>
+</section>
+
+<section class="stages" aria-label="Stages and institutions">
+  <div class="frame stages-head mono"><span>Stages &amp; institutions</span><span>2019 — 2026</span></div>
+  <div class="marquee"><div class="track"><ul class="track-set"><li>Gates Foundation</li><li>Qhala</li><li>Applied Machine Learning Days Africa</li><li>Deep Learning Indaba</li><li>IndabaX Bénin</li><li>MCP Developers Summit · Linux Foundation</li><li>IndabaX Ghana</li><li>AIMS South Africa</li><li>WorldQuant University</li><li>International Institute of Tropical Agriculture</li><li>University of Ilorin</li><li>Zindi</li></ul><ul class="track-set" aria-hidden="true"><li>Gates Foundation</li><li>Qhala</li><li>Applied Machine Learning Days Africa</li><li>Deep Learning Indaba</li><li>IndabaX Bénin</li><li>MCP Developers Summit · Linux Foundation</li><li>IndabaX Ghana</li><li>AIMS South Africa</li><li>WorldQuant University</li><li>International Institute of Tropical Agriculture</li><li>University of Ilorin</li><li>Zindi</li></ul></div></div>
 </section>
 
 <!-- 01 About -->
@@ -593,7 +690,7 @@ html:not(.motion) .pipe-status.hold b, html:not(.motion) .pipeline li.gate.wait:
   <div class="frame sec-grid">
     <div class="sec-label mono rv"><b>06</b><span data-decode>Contact</span></div>
     <div class="rv">
-      <a class="big-mail" href="mailto:amonyepraise@gmail.com">amonyepraise<span>@</span>gmail.com</a>
+      <div class="mail-row"><a class="big-mail" href="mailto:amonyepraise@gmail.com">amonyepraise<span>@</span>gmail.com</a><button class="copy" type="button" data-copy="amonyepraise@gmail.com">Copy</button></div>
       <p class="open">Open to research collaborations, sovereign AI deployments, speaking invitations and partnerships with the IndabaX Bénin community.</p>
       <div class="channels">
         <a href="https://www.linkedin.com/in/praise-amonye/" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><span>praise-amonye ↗</span></a>
@@ -611,6 +708,7 @@ html:not(.motion) .pipe-status.hold b, html:not(.motion) .pipeline li.gate.wait:
   <div class="frame mono">
     <span>© <span id="yr">2026</span> Praise Amonye</span>
     <span>Cotonou, Benin · 6.3703°N 2.3912°E</span>
+    <span class="foot-k">Press <b id="kbdHint2">Ctrl K</b> for the command menu</span>
     <span><a href="https://www.linkedin.com/in/praise-amonye/" target="_blank" rel="noopener">LinkedIn ↗</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#top">Top ↑</a></span>
   </div>
 </footer>
@@ -726,9 +824,23 @@ html:not(.motion) .pipe-status.hold b, html:not(.motion) .pipeline li.gate.wait:
   }
   resize();
   window.addEventListener('resize', resize);
+  // Visitors can shock the market: force a switch to the other regime.
+  var hitbox = cv.parentNode;
+  function shock() { state = 1 - state; step(); while (pts.length > cap()) pts.shift(); draw(); hitbox.classList.remove('shock'); void hitbox.offsetWidth; hitbox.classList.add('shock'); }
+  hitbox.addEventListener('click', shock);
+  hitbox.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); shock(); } });
   if (!reduce) requestAnimationFrame(loop);
 })();
 </script>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-box" role="dialog" aria-modal="true" aria-label="Command menu">
+    <input id="cmdkQ" type="text" placeholder="Jump to a section, open a link, copy email…" aria-label="Search commands" autocomplete="off" spellcheck="false" aria-controls="cmdkList">
+    <ul id="cmdkList" role="listbox" aria-label="Commands"></ul>
+    <div class="cmdk-foot"><span>↑↓ move · ↵ select · esc close</span><span>P/Amonye</span></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/motion.js" defer></script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
