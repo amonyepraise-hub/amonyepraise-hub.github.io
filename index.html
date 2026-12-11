@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://amonyepraise-hub.github.io/">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="color-scheme" content="dark">
+<script>(function(){var r=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches),m=null;try{m=localStorage.getItem("motion");}catch(e){}if(m==="on"||(m!=="off"&&!r))document.documentElement.className+=" motion";})();</script>
 
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Praise Amonye">
@@ -97,7 +98,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 
 /* ---------- top bar ---------- */
 .top { position: sticky; top: 0; z-index: 40; background: rgba(10,10,10,0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.top .frame { display: grid; grid-template-columns: 1fr auto; align-items: center; height: 52px; gap: 16px; }
+.top .frame { display: grid; grid-template-columns: 1fr auto auto; align-items: center; height: 52px; gap: 16px; }
 @media (min-width: 900px) { .top .frame { grid-template-columns: 1fr auto 1fr; } }
 .wordmark { font-family: var(--mono); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; }
 .wordmark i { font-style: normal; color: var(--accent); }
@@ -106,7 +107,12 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .nav a span { color: var(--line-2); margin-right: 6px; transition: color .15s; }
 .nav a:hover { color: var(--ink); }
 .nav a:hover span { color: var(--accent); }
-.clock { justify-self: end; color: var(--muted); white-space: nowrap; display: none; }
+.hright { justify-self: end; display: flex; align-items: center; gap: 18px; }
+.clock { color: var(--muted); white-space: nowrap; display: none; }
+.mtoggle { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: transparent; border: 1px solid var(--line-2); padding: 4px 8px; cursor: pointer; white-space: nowrap; transition: color .15s, border-color .15s; }
+.mtoggle:hover { color: var(--ink); border-color: var(--muted); }
+.mtoggle b { font-weight: 400; color: var(--muted); }
+.motion .mtoggle b { color: var(--accent); }
 .clock b { color: var(--ink-2); font-weight: 400; }
 @media (min-width: 900px) { .clock { display: block; } }
 @media (max-width: 899px) { .nav a:not(.keep) { display: none; } }
@@ -119,7 +125,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .tags span::before { content: "["; color: var(--line-2); margin-right: 4px; }
 .tags span::after { content: "]"; color: var(--line-2); margin-left: 4px; }
 .name { font-weight: 300; text-transform: uppercase; letter-spacing: 0.06em; line-height: 0.92; font-size: clamp(52px, 10.5vw, 148px); margin-left: -0.04em; }
-.name span { display: block; }
+.name > span { display: block; }
 .thesis { font-size: clamp(20px, 2.4vw, 28px); line-height: 1.35; font-weight: 300; color: var(--ink); max-width: 30ch; margin-top: 32px; letter-spacing: -0.005em; }
 .thesis em { font-style: normal; color: var(--accent); }
 
@@ -153,7 +159,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .live { color: var(--accent); }
 .live::before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--accent); margin-right: 8px; vertical-align: 1px; animation: blink 1.4s steps(2, start) infinite; }
 @keyframes blink { to { visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) { .live::before { animation: none; } }
+html:not(.motion) .live::before { animation: none; }
 .canvas-wrap { position: relative; height: 180px; }
 @media (min-width: 900px) { .canvas-wrap { height: 220px; } }
 #regime { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -293,7 +299,45 @@ footer a:hover { color: var(--ink); }
 .rv { opacity: 0; transform: translateY(10px); transition: opacity .7s ease, transform .7s ease; }
 .rv.in { opacity: 1; transform: none; }
 .no-js .rv { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .fig img { transition: none; } }
+html:not(.motion) .rv { opacity: 1; transform: none; transition: none; }
+html:not(.motion) .fig img { transition: none; }
+
+/* ---------- motion ---------- */
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none; }
+.progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+.hero { background-image: none; }
+.no-js .hero { background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px); }
+.field-wrap { position: relative; }
+#field { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.field-wrap .hero-grid { position: relative; z-index: 1; }
+.name .ch { display: inline-block; text-align: center; }
+.motion .name { opacity: 0; animation: nameFallback 0s linear 2.6s forwards; }
+.motion .name.go { opacity: 1; animation: none; }
+@keyframes nameFallback { to { opacity: 1; } }
+.fig .scan { position: absolute; left: 10px; right: 10px; top: 10px; height: 1px; background: var(--accent); box-shadow: 0 0 14px 2px rgba(255,95,31,0.55); opacity: 0; pointer-events: none; z-index: 2; }
+.motion .fig img { clip-path: inset(0 0 100% 0); }
+.motion .fig.in img { animation: develop 1.8s cubic-bezier(.55,0,.25,1) .25s forwards; }
+.motion .fig.in .scan { animation: scan 1.8s cubic-bezier(.55,0,.25,1) .25s forwards; }
+@keyframes develop { to { clip-path: inset(0 0 0 0); } }
+@keyframes scan { 0% { top: 10px; opacity: 1; } 90% { top: calc(100% - 11px); opacity: 1; } 100% { top: calc(100% - 11px); opacity: 0; } }
+.nav a em { font-style: normal; }
+.mini { display: block; width: 100%; height: 88px; border: 1px solid var(--line); background: var(--bg-2); margin: 2px 0 18px; }
+.pipeline li::before { transition: background-color .3s, color .3s, border-color .3s; }
+.pipeline li::after { transition: background-color .4s; }
+.pipeline li div b { transition: color .3s; }
+.pipeline li.done::before { border-color: var(--muted); color: var(--ink-2); }
+.pipeline li.done::after { background: rgba(255,95,31,0.55); }
+.pipeline li.cur::before { background: var(--accent); border-color: var(--accent); color: #0a0a0a; }
+.pipeline li.cur div b { color: var(--accent); }
+.pipeline li.gate.wait::before { animation: blink 0.9s steps(2, start) infinite; }
+.pipe-status { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line-2); color: var(--muted); }
+.pipe-status b { color: var(--accent); font-weight: 400; }
+.pipe-status.hold b { animation: blink 0.9s steps(2, start) infinite; }
+.log-row { position: relative; }
+.row::after, .log-row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.row:hover::after, .log-row:hover::after { transform: scaleX(1); }
+html:not(.motion) .row::after, html:not(.motion) .log-row::after { transition: none; }
+html:not(.motion) .pipe-status.hold b, html:not(.motion) .pipeline li.gate.wait::before { animation: none; }
 </style>
 </head>
 <body class="no-js">
@@ -303,24 +347,29 @@ footer a:hover { color: var(--ink); }
   <div class="frame">
     <a class="wordmark" href="#top" aria-label="Praise Amonye, back to top">P<i>/</i>Amonye</a>
     <nav class="nav" aria-label="Main">
-      <a href="#about"><span>01</span>About</a>
-      <a href="#work"><span>02</span>Work</a>
-      <a href="#community"><span>03</span>Community</a>
-      <a href="#log"><span>04</span>Log</a>
-      <a href="#spec"><span>05</span>Spec</a>
-      <a href="#contact" class="keep"><span>06</span>Contact</a>
+      <a href="#about"><span>01</span><em>About</em></a>
+      <a href="#work"><span>02</span><em>Work</em></a>
+      <a href="#community"><span>03</span><em>Community</em></a>
+      <a href="#log"><span>04</span><em>Log</em></a>
+      <a href="#spec"><span>05</span><em>Spec</em></a>
+      <a href="#contact" class="keep"><span>06</span><em>Contact</em></a>
     </nav>
-    <div class="clock mono" aria-label="Local time in Cotonou">Cotonou <b id="clock">--:--</b> WAT</div>
+    <div class="hright">
+      <div class="clock mono" aria-label="Local time in Cotonou">Cotonou <b id="clock">--:--</b> WAT</div>
+      <button class="mtoggle" id="mtoggle" type="button" aria-pressed="false" title="Turn animations on or off">Motion <b>Off</b></button>
+    </div>
   </div>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 </header>
 
 <main id="main">
 
 <section class="hero">
+  <div class="field-wrap"><canvas id="field" aria-hidden="true"></canvas>
   <div class="frame hero-grid">
     <div class="rv">
-      <div class="tags mono"><span>AI engineer</span><span>Financial engineer</span><span>Cotonou, BJ · 6.37°N 2.39°E</span></div>
-      <h1 class="name"><span>Praise</span> <span>Amonye</span></h1>
+      <div class="tags mono"><span data-decode>AI engineer</span><span data-decode>Financial engineer</span><span data-decode>Cotonou, BJ · 6.37°N 2.39°E</span></div>
+      <h1 class="name" aria-label="Praise Amonye"><span data-name aria-hidden="true">Praise</span> <span data-name aria-hidden="true">Amonye</span></h1>
       <p class="thesis">I build AI systems that hold up under African constraints: <em>sovereign data, local languages and limited compute.</em></p>
       <dl class="spec">
         <div><dt class="mono">Now</dt><dd>Chief Operating Officer, <a href="https://www.ai4innov.tech" target="_blank" rel="noopener">Ai4Innov Technologies</a><small>sovereign, on-prem AI</small></dd></div>
@@ -336,9 +385,10 @@ footer a:hover { color: var(--ink); }
       </div>
     </div>
     <figure class="fig rv">
-      <div class="plate"><i></i><img src="assets/praise-amonye.jpg" width="960" height="1200" alt="Portrait of Praise Amonye" fetchpriority="high"></div>
+      <div class="plate"><i></i><span class="scan" aria-hidden="true"></span><img src="assets/praise-amonye.jpg" width="960" height="1200" alt="Portrait of Praise Amonye" fetchpriority="high"></div>
       <figcaption class="mono"><span>Fig. 01</span><b>P. Amonye</b><span>EN · FR · HA</span></figcaption>
     </figure>
+  </div>
   </div>
 
   <div class="frame signal rv" aria-label="Live simulation of a two-state Markov regime-switching process">
@@ -359,7 +409,7 @@ footer a:hover { color: var(--ink); }
 <!-- 01 About -->
 <section class="sec" id="about">
   <div class="frame sec-grid">
-    <div class="sec-label mono rv"><b>01</b>About</div>
+    <div class="sec-label mono rv"><b>01</b><span data-decode>About</span></div>
     <div>
       <h2 class="sec-title rv">Mathematician by training. <em>Systems builder by practice.</em></h2>
       <div class="prose rv">
@@ -368,9 +418,9 @@ footer a:hover { color: var(--ink); }
         <p>My working rule: a model is only finished when a loan officer can trust it, a laptop can run it, and the people it affects were part of building it.</p>
       </div>
       <div class="axes rv">
-        <div class="axis"><span class="mono">A · Finance</span><h3>Quantitative risk</h3><p>Credit scoring, stochastic and regime-switching models, return forecasting. Judged by financial loss, not accuracy alone.</p></div>
-        <div class="axis"><span class="mono">B · Systems</span><h3>Agentic &amp; sovereign AI</h3><p>Evidence-first agents with human approval gates, and private AI deployed on-premise for regulated data.</p></div>
-        <div class="axis"><span class="mono">C · Language</span><h3>Frugal speech AI</h3><p>Speech recognition for Fongbe, a tonal language of Benin, under tight size, speed and offline limits.</p></div>
+        <div class="axis"><span class="mono">A · Finance</span><canvas class="mini" data-sim="loss" aria-hidden="true"></canvas><h3>Quantitative risk</h3><p>Credit scoring, stochastic and regime-switching models, return forecasting. Judged by financial loss, not accuracy alone.</p></div>
+        <div class="axis"><span class="mono">B · Systems</span><canvas class="mini" data-sim="router" aria-hidden="true"></canvas><h3>Agentic &amp; sovereign AI</h3><p>Evidence-first agents with human approval gates, and private AI deployed on-premise for regulated data.</p></div>
+        <div class="axis"><span class="mono">C · Language</span><canvas class="mini" data-sim="tone" aria-hidden="true"></canvas><h3>Frugal speech AI</h3><p>Speech recognition for Fongbe, a tonal language of Benin, under tight size, speed and offline limits.</p></div>
       </div>
     </div>
   </div>
@@ -379,13 +429,13 @@ footer a:hover { color: var(--ink); }
 <!-- 02 Work -->
 <section class="sec" id="work">
   <div class="frame sec-grid">
-    <div class="sec-label mono rv"><b>02</b>Selected work</div>
+    <div class="sec-label mono rv"><b>02</b><span data-decode>Selected work</span></div>
     <div>
       <h2 class="sec-title rv">Systems, models and research.</h2>
 
       <article class="system rv">
         <div class="system-main">
-          <div class="mono"><b>Sys. 001</b><span>Agentic AI</span><span>Credit &amp; agriculture</span><span>2026</span></div>
+          <div class="mono"><b data-decode>Sys. 001</b><span>Agentic AI</span><span>Credit &amp; agriculture</span><span>2026</span></div>
           <h3>AgriCredit Agent</h3>
           <p>An underwriting agent for agricultural extension offices in Benin. It matches farming households to input packages and credit they can actually service, and drafts an advisory in which every figure cites its source record.</p>
           <p>It never lends on its own. A named officer approves or rejects each draft, and any change to the evidence voids the approval. Built for the Qhala Trust African Agentic AI Design Challenge, it now runs on public Benin data: ERA5 and NASA POWER rainfall, WFP prices, commune yields and World Bank EHCVM farm sizes. It writes in English or French.</p>
@@ -406,6 +456,7 @@ footer a:hover { color: var(--ink); }
           <li><div><b>Sufficiency</b>Refuses to recommend on missing, stale or contradictory evidence.</div></li>
           <li class="gate"><div><b>Human gate</b>Pauses for officer approval; every call is audit-logged.</div></li>
           </ol>
+          <div class="pipe-status mono"><span id="pipeState">6 steps · <b>human approval required</b></span><span class="live">Sim</span></div>
         </div>
       </article>
 
@@ -458,7 +509,7 @@ footer a:hover { color: var(--ink); }
 <!-- 03 Community -->
 <section class="sec" id="community">
   <div class="frame sec-grid">
-    <div class="sec-label mono rv"><b>03</b>Talks &amp; community</div>
+    <div class="sec-label mono rv"><b>03</b><span data-decode>Talks &amp; community</span></div>
     <div>
       <h2 class="sec-title rv">Growing Africa's machine learning community.</h2>
       <div class="callout rv">
@@ -468,9 +519,9 @@ footer a:hover { color: var(--ink); }
           <p>Three days of keynotes, hands-on workshops and a research symposium for researchers, students and practitioners from across the continent. I led the organising team and sit on the chapter's board as Conference Chair.</p>
         </div>
         <div class="nums">
-          <div><b>17</b><span class="mono">Teams</span></div>
-          <div><b>~30</b><span class="mono">Volunteers</span></div>
-          <div><b>3</b><span class="mono">Days</span></div>
+          <div><b data-count="17">17</b><span class="mono">Teams</span></div>
+          <div><b data-count="30" data-prefix="~">~30</b><span class="mono">Volunteers</span></div>
+          <div><b data-count="3">3</b><span class="mono">Days</span></div>
         </div>
       </div>
       <div class="log">
@@ -490,7 +541,7 @@ footer a:hover { color: var(--ink); }
 <!-- 04 Log -->
 <section class="sec" id="log">
   <div class="frame sec-grid">
-    <div class="sec-label mono rv"><b>04</b>Log</div>
+    <div class="sec-label mono rv"><b>04</b><span data-decode>Log</span></div>
     <div>
       <h2 class="sec-title rv">Experience.</h2>
       <div class="log">
@@ -509,7 +560,7 @@ footer a:hover { color: var(--ink); }
 <!-- Spec sheet -->
 <section class="sec" id="spec">
   <div class="frame sec-grid">
-    <div class="sec-label mono rv"><b>05</b>Spec sheet</div>
+    <div class="sec-label mono rv"><b>05</b><span data-decode>Spec sheet</span></div>
     <div class="sheet">
       <div class="rv">
         <h3 class="mono">Education</h3>
@@ -540,7 +591,7 @@ footer a:hover { color: var(--ink); }
 <!-- Contact -->
 <section class="sec contact" id="contact">
   <div class="frame sec-grid">
-    <div class="sec-label mono rv"><b>06</b>Contact</div>
+    <div class="sec-label mono rv"><b>06</b><span data-decode>Contact</span></div>
     <div class="rv">
       <a class="big-mail" href="mailto:amonyepraise@gmail.com">amonyepraise<span>@</span>gmail.com</a>
       <p class="open">Open to research collaborations, sovereign AI deployments, speaking invitations and partnerships with the IndabaX Bénin community.</p>
@@ -585,7 +636,7 @@ footer a:hover { color: var(--ink); }
   if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); }
   else {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      var k = 0; entries.forEach(function (en) { if (en.isIntersecting) { var el = en.target, d = Math.min(k++, 8) * 70; el.style.transitionDelay = d + 'ms'; el.classList.add('in'); io.unobserve(el); setTimeout(function () { el.style.transitionDelay = ''; }, d + 900); } });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
     els.forEach(function (e) { io.observe(e); });
   }
@@ -594,7 +645,7 @@ footer a:hover { color: var(--ink); }
   var cv = document.getElementById('regime');
   var ctx = cv.getContext('2d');
   var readout = document.getElementById('readout');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = !document.documentElement.classList.contains('motion');
   var SIG = [0.008, 0.026], STAY = [0.985, 0.955], STEP = 3;
   var seed = 20231101;
   function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
@@ -678,5 +729,6 @@ footer a:hover { color: var(--ink); }
   if (!reduce) requestAnimationFrame(loop);
 })();
 </script>
+<script src="assets/motion.js" defer></script>
 </body>
 </html>
